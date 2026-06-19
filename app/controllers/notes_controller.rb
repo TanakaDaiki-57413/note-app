@@ -8,6 +8,7 @@ class NotesController < ApplicationController
 
   # GET /notes/1 or /notes/1.json
   def show
+    @note = Note.find(params[:id])
   end
 
   # GET /notes/new
@@ -17,6 +18,7 @@ class NotesController < ApplicationController
 
   # GET /notes/1/edit
   def edit
+    @note = Note.find(params[:id])
   end
 
   # POST /notes or /notes.json
@@ -28,6 +30,7 @@ class NotesController < ApplicationController
         format.html { redirect_to @note, notice: "Note was successfully created." }
         format.json { render :show, status: :created, location: @note }
       else
+        @notes = Note.all
         format.html { render :index, status: :unprocessable_entity }
         format.json { render json: @note.errors, status: :unprocessable_entity }
       end
@@ -37,7 +40,7 @@ class NotesController < ApplicationController
   # PATCH/PUT /notes/1 or /notes/1.json
   def update
     respond_to do |format|
-      if @note.update
+      if @note.update(note_params)
         format.html { redirect_to @note, notice: "Note was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @note }
       else
